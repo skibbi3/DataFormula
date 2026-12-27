@@ -14,10 +14,10 @@ The language supports:
 * Functions: predefined functions that perform more complex calculations.
 * Numeric literals: constant values can be included directly in expressions.
 * Sequential calculations: instructions can reference columns created by earlier instructions.
+* Defining data tables: through the `MANUAL` function. Any other means of definition must be done in Python.
 
 It does not currently support:
 
-* Defining data tables: this needs to be done in the Python application itself.
 * Loading a file of instructions: currently, it needs to be strings.
 * Manipulating tables: including joins and groupings.
 

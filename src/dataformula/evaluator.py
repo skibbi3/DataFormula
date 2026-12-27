@@ -1,3 +1,5 @@
+import pandas as pd
+
 from dataformula.tokeniser import tokenise
 from dataformula.operators import (
     UNARY_OPERATORS,
@@ -12,9 +14,9 @@ def evaluate_equation(line, dataframes):
     # Tokenise expression
     dataframe_name, target, tokens = tokenise(line)
 
-    # Retrieve target dataframe
+    # Initialise dataframe if it doesn't exist
     if dataframe_name not in dataframes:
-        raise ValueError(f"Unknown dataframe: {dataframe_name}")
+        dataframes[dataframe_name] = pd.DataFrame()
 
     dataframe = dataframes[dataframe_name]
 
@@ -48,11 +50,22 @@ def evaluate_equation(line, dataframes):
             function = FUNCTIONS[token]["function"]
             arity = FUNCTIONS[token]["arity"]
 
-            if len(stack) < arity:
-                raise ValueError(f"Insufficient operands for {token}")
+            if arity is None:
 
-            args = [stack.pop() for _ in range(arity)]
-            args.reverse()
+                # Variable-arity functions consume the entire stack
+                if not stack:
+                    raise ValueError(f"Insufficient operands for {token}")
+
+                args = stack.copy()
+                stack.clear()
+
+            else:
+
+                if len(stack) < arity:
+                    raise ValueError(f"Insufficient operands for {token}")
+
+                args = [stack.pop() for _ in range(arity)]
+                args.reverse()
 
             result = function(*args)
             stack.append(result)
@@ -77,5 +90,18 @@ def evaluate_equation(line, dataframes):
     if len(stack) != 1:
         raise ValueError("Invalid expression")
 
-    # Assign result to dataframe
-    dataframe[target] = stack.pop()
+    # Validate assignment
+    if target in dataframe.columns:
+        raise ValueError(f"Column already exists: {target}")
+
+    result = stack.pop()
+
+    # Validate result length
+    if isinstance(result, pd.Series):
+        if not dataframe.empty and len(result) != len(dataframe):
+            raise ValueError("Result length does not match dataframe length")
+
+        dataframe[target] = result.values
+
+    else:
+        dataframe[target] = result

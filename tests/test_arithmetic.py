@@ -2,7 +2,6 @@ import pandas as pd
 import pytest
 from dataformula import DataFormula
 
-
 def test_basic_arithmetic():
     data = pd.DataFrame({
         "A": [10, 20, 30],
