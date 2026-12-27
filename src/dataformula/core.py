@@ -1,7 +1,7 @@
 import pandas as pd
 
 from dataformula.evaluator import evaluate_equation
-
+from dataformula.load import load_file
 
 class DataFormula:
 
@@ -26,3 +26,6 @@ class DataFormula:
 
         for expression in expressions:
             evaluate_equation(expression, self.dataframes)
+
+    def load(self, filepath):
+        load_file(filepath, self.dataframes)

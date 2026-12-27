@@ -1,6 +1,6 @@
 [project]
 name = "dataformula"
-version = "0.1.0"
+version = "0.2.0"
 description = "DataFormula is a domain specific expression language for data modelling."
 readme = "README.md"
 authors = [

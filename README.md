@@ -1,5 +1,5 @@
 # DataFormula
-DataFormula is a simple expression language used to define calculations on Pandas DataFrames in Python.
+DataFormula is a simple expression language used to define calculations on Pandas DataFrames in Python designed to be accelerate data modelling in Python. It can be used in-line or loaded from a file and edits in-memory, allowing the resultant dataframes to be further modified in Python.
 
 Instructions first define the table they are operating on, the new column being defined (the target), and the expression in **Reverse Polish notation**. e.g.
 
@@ -15,11 +15,12 @@ The language supports:
 * Numeric literals: constant values can be included directly in expressions.
 * Sequential calculations: instructions can reference columns created by earlier instructions.
 * Defining data tables: through the `MANUAL` function. Any other means of definition must be done in Python.
+* Loading files: through the `load` method. 
 
 It does not currently support:
 
-* Loading a file of instructions: currently, it needs to be strings.
 * Manipulating tables: including joins and groupings.
+* Many mathematical functions: no functions outside those mentioned above.
 
 To avoid arbitrary code execution, DataFormula will not support user-defined functions. Feel free to contribute useful functions to the repo.
 

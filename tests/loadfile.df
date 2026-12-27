@@ -1,0 +1,6 @@
+Loans: Date = 1 2 3 4 5 MANUAL
+Loans: Value = 100 100 100 100 100 MANUAL
+Loans: Rate = 0.05 0.05 0.05 0.05 0.05 MANUAL
+Loans: Product = Value Rate *
+Loans: DoubleProduct = Product 2 *
+Loans: MinusDoubleProduct = DoubleProduct NEG
