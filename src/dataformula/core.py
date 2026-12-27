@@ -1,0 +1,28 @@
+import pandas as pd
+
+from dataformula.evaluator import evaluate_equation
+
+
+class DataFormula:
+
+    def __init__(self):
+        self.dataframes = {}
+
+    def add_dataframe(self, name: str, dataframe: pd.DataFrame):
+        if name in self.dataframes:
+            raise ValueError(f"Dataframe '{name}' already exists")
+
+        self.dataframes[name] = dataframe.copy()
+
+    def get_dataframe(self, name: str) -> pd.DataFrame:
+        return self.dataframes[name]
+
+    def remove_dataframe(self, name: str):
+        del self.dataframes[name]
+
+    def evaluate(self, expressions):
+        if isinstance(expressions, str):
+            expressions = [expressions]
+
+        for expression in expressions:
+            evaluate_equation(expression, self.dataframes)
