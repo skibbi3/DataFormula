@@ -26,9 +26,10 @@ To avoid arbitrary code execution, DataFormula will not support user-defined fun
 
 See `examples/basic_usage.py` for an example.
 
-## Build instructions
-Create venv and initialise UV then run
+## Usage
+
+This package is not yet available on PyPI, to use it in UV, add the link to the latest wheel.
 
 ```
-uv run build
+uv add https://github.com/skibbi3/DataFormula/releases/download/v0.3.0-alpha/dataformula-0.3.0-py3-none-any.whl
 ```
