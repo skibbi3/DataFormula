@@ -1,5 +1,9 @@
 from dataformula.functions.financial import amort
 from dataformula.functions.general import manual
+from dataformula.functions.mathematical import (
+    logarithm,
+    nroot
+)
 from dataformula.functions.window import (
     window_sum,
     window_product,
@@ -23,6 +27,10 @@ FUNCTIONS = {
 
     # General functions
     "MANUAL": {"function": manual, "arity": None},
+
+    # Mathematical
+    "LOG": {"function": logarithm, "arity": 2},
+    "NROOT": {"function": nroot, "arity": 2},
     
     # Window functions
     "WINSUM": {"function": window_sum, "arity": 2},

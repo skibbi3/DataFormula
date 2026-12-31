@@ -6,5 +6,5 @@ BINARY_OPERATORS = {
     "-": operator.sub,
     "*": operator.mul,
     "/": operator.truediv,
-    "^": operator.pow,
+    "^": operator.pow
 }
