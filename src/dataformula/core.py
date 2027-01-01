@@ -11,6 +11,11 @@ class DataFormula:
         self.notation = "RPN"
 
     def add_notation(self, notation):
+        notation = notation.upper()
+
+        if notation not in ("RPN", "INFIX"):
+            raise ValueError(f"Unsupported notation: {notation}")
+
         self.notation = notation
 
     def add_dataframe(self, name: str, dataframe: pd.DataFrame):
@@ -36,4 +41,8 @@ class DataFormula:
             evaluate_equation(expression, self.dataframes)
 
     def load(self, filepath):
-        load_file(filepath, self.dataframes)
+        self.notation = load_file(
+            filepath,
+            self.dataframes,
+            self.notation
+        )
