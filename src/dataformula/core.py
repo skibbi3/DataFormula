@@ -2,11 +2,16 @@ import pandas as pd
 
 from dataformula.evaluator import evaluate_equation
 from dataformula.load import load_file
+from dataformula.infixconverter import infixconverter
 
 class DataFormula:
 
     def __init__(self):
         self.dataframes = {}
+        self.notation = "RPN"
+
+    def add_notation(self, notation):
+        self.notation = notation
 
     def add_dataframe(self, name: str, dataframe: pd.DataFrame):
         if name in self.dataframes:
@@ -23,6 +28,9 @@ class DataFormula:
     def evaluate(self, expressions):
         if isinstance(expressions, str):
             expressions = [expressions]
+
+        if self.notation == "INFIX":
+            expressions = infixconverter(expressions)
 
         for expression in expressions:
             evaluate_equation(expression, self.dataframes)
